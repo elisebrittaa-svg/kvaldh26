@@ -9,29 +9,27 @@
 
         function arvuta() {
 
-            var esemed = ["toit", "kimono", "rong", "omamori"];
+    var esemed = ["toit", "kimono", "rong", "omamori"];
 
-            var kokku = 0;
+    var kokku = 0;
 
-            esemed.forEach(function(ese) {
+    esemed.forEach(function(ese) {
 
-                var hind = Number(
-                    document.getElementById(ese + "hind").value
-                );
+        var hind = Number(
+            document.getElementById(ese + "hind").value
+        );
 
-                var kogus = Number(
-                    document.getElementById(ese + "kogus").value
-                );
+        var kogus = Number(
+            document.getElementById(ese + "kogus").value
+        );
 
-                kokku += hind * kogus;
+        kokku += hind * kogus;
 
-            });
+    });
 
-            document.getElementById("tulemus").innerText =
-                "Kokku: " + kokku.toFixed(2) + " €";
-
-        }
-
+    document.getElementById("tulemus").innerText =
+        "Kokku: " + kokku.toFixed(2) + " €";
+}
     </script>
 </head>
 
