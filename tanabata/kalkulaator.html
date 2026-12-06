@@ -9,18 +9,26 @@
 
         function arvuta() {
 
-            var toit = Number(document.getElementById("toit").value);
+            var esemed = ["toit", "kimono", "rong", "omamori"];
 
-            var kimono = Number(document.getElementById("kimono").value);
+            var kokku = 0;
 
-            var rong = Number(document.getElementById("rong").value);
+            esemed.forEach(function(ese) {
 
-            var omamori = Number(document.getElementById("omamori").value);
+                var hind = Number(
+                    document.getElementById(ese + "hind").value
+                );
 
-            var kokku = toit + kimono + (rong * 2) + omamori;
+                var kogus = Number(
+                    document.getElementById(ese + "kogus").value
+                );
+
+                kokku += hind * kogus;
+
+            });
 
             document.getElementById("tulemus").innerText =
-            "Kokku: " + kokku.toFixed(2) + " €";
+                "Kokku: " + kokku.toFixed(2) + " €";
 
         }
 
@@ -40,21 +48,70 @@
 
         <h2>Festivali külastamise kulud</h2>
 
-        <p>Sisesta iga tegevuse ligikaudne hind eurodes.</p>
+        <p>
+            Sisesta iga eseme või tegevuse hind
+            ning vali, mitu korda soovid seda osta.
+        </p>
 
-        <label>Toit festivalil (€)</label>
-        <input type="number" id="toit" value="20" min="0" step="0.01">
+        <div class="kulu-rida">
 
-        <label>Kimono rent (€)</label>
-        <input type="number" id="kimono" value="35" min="0" step="0.01">
+            <h3>Toit festivalil</h3>
 
-        <label>Rongipilet ühes suunas (€)</label>
-        <input type="number" id="rong" value="5" min="0" step="0.01">
+            <label>Ühe portsjoni hind (€)</label>
+            <input type="number" id="toithind"
+            value="20" min="0" step="0.01" oninput="arvuta()">
 
-        <p class="abi">Rongisõidu hind korrutatakse kahega (edasi-tagasi).</p>
+            <label>Kogus</label>
+            <input type="number" id="toitkogus"
+            value="1" min="0" step="1" oninput="arvuta()">
 
-        <label>Omamori hind (€)</label>
-        <input type="number" id="omamori" value="10" min="0" step="0.01">
+        </div>
+
+        <div class="kulu-rida">
+
+            <h3>Kimono / yukata rent</h3>
+
+            <label>Rendi hind (€)</label>
+            <input type="number" id="kimono hind"
+            value="35" min="0" step="0.01" oninput="arvuta()">
+
+            <label>Kogus</label>
+            <input type="number" id="kimono kogus"
+            value="1" min="0" step="1" oninput="arvuta()">
+
+        </div>
+
+        <div class="kulu-rida">
+
+            <h3>Rongipilet</h3>
+
+            <label>Ühe pileti hind (€)</label>
+            <input type="number" id="ronghind"
+            value="5" min="0" step="0.01" oninput="arvuta()">
+
+            <label>Piletite kogus</label>
+            <input type="number" id="rongkogus"
+            value="2" min="0" step="1" oninput="arvuta()">
+
+            <p class="abi">
+                Edasi-tagasi sõidu jaoks on vaikimisi 2 piletit.
+            </p>
+
+        </div>
+
+        <div class="kulu-rida">
+
+            <h3>Omamori</h3>
+
+            <label>Ühe omamori hind (€)</label>
+            <input type="number" id="omamorihind"
+            value="10" min="0" step="0.01" oninput="arvuta()">
+
+            <label>Kogus</label>
+            <input type="number" id="omamorikogus"
+            value="1" min="0" step="1" oninput="arvuta()">
+
+        </div>
 
         <button onclick="arvuta()">Arvuta kogumaksumus</button>
 
