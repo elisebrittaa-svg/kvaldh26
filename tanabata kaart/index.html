@@ -4,28 +4,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Tanabata – Jaapani tähtede festival</title>
 
 <link rel="stylesheet"
- href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <style>
-* { box-sizing: border-box; }
+
+/* =================================
+   1. KUJUNDUSE SEADISTUSED
+================================= */
+
+:root {
+  /* Fondid */
+  --font-main: Arial, sans-serif;
+  --font-size: 14px;
+  --title-size: 21px;
+  --subtitle-size: 12px;
+
+  /* Värvid */
+  --primary: #7545a5;
+  --primary-hover: #543078;
+  --header-bg: rgba(25, 28, 65, 0.94);
+  --panel-bg: rgba(255, 255, 255, 0.96);
+  --text-color: #222;
+  --muted-color: #666;
+  --border-color: #ddd;
+
+  /* Mõõdud */
+  --panel-width: 270px;
+  --panel-padding: 15px;
+  --border-radius: 12px;
+  --button-padding: 11px;
+
+  /* Läbipaistvus ja varjud */
+  --panel-shadow: 0 3px 15px #0004;
+
+  /* Kaardi taust */
+  --map-background: #10152e;
+}
+
+
+
+* {
+  box-sizing: border-box;
+}
 
 html, body {
   margin: 0;
   width: 100%;
   height: 100%;
-  font-family: Arial, sans-serif;
+  font-family: var(--font-main);
+  font-size: var(--font-size);
+  color: var(--text-color);
 }
 
 #map {
-  height: 100%;
   width: 100%;
-  background: #10152e;
+  height: 100%;
+  background: var(--map-background);
 }
+
+
 
 .header {
   position: absolute;
@@ -33,108 +76,147 @@ html, body {
   top: 15px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(25, 28, 65, 0.94);
-  color: white;
+
   padding: 12px 24px;
-  border-radius: 15px;
+  border-radius: var(--border-radius);
+
+  background: var(--header-bg);
+  color: white;
+
   text-align: center;
-  box-shadow: 0 3px 15px #0005;
+  box-shadow: var(--panel-shadow);
+
   pointer-events: none;
 }
 
 .header h2 {
   margin: 0;
-  font-size: 21px;
+  font-size: var(--title-size);
 }
 
 .header p {
   margin: 5px 0 0;
-  font-size: 12px;
-  color: #f6d8ff;
+  font-size: var(--subtitle-size);
+  color: #e6d5f5;
 }
+
+
 
 .panel {
   position: absolute;
   z-index: 1000;
   top: 15px;
   right: 15px;
-  width: 270px;
-  padding: 15px;
-  border-radius: 14px;
-  background: rgba(255,255,255,0.96);
-  box-shadow: 0 3px 15px #0004;
+
+  width: var(--panel-width);
+  padding: var(--panel-padding);
+
+  background: var(--panel-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--panel-shadow);
 }
 
-.panel input, .panel textarea {
+.panel h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.panel input,
+.panel textarea {
   width: 100%;
   padding: 10px;
   margin: 5px 0;
-  border: 1px solid #ccc;
+
+  border: 1px solid var(--border-color);
   border-radius: 7px;
-  font-size: 14px;
+
+  font-family: inherit;
+  font-size: var(--font-size);
 }
 
 .panel textarea {
-  resize: vertical;
   min-height: 65px;
+  resize: vertical;
 }
 
 .panel button {
   width: 100%;
-  border: 0;
-  padding: 10px;
+  padding: var(--button-padding);
   margin-top: 6px;
+
+  border: none;
   border-radius: 7px;
-  cursor: pointer;
-  background: #7545a5;
+
+  background: var(--primary);
   color: white;
+
+  font-family: inherit;
+  font-size: var(--font-size);
   font-weight: bold;
+
+  cursor: pointer;
 }
 
 .panel button:hover {
-  background: #543078;
+  background: var(--primary-hover);
+}
+
+.panel hr {
+  margin: 12px 0;
+  border: none;
+  border-top: 1px solid var(--border-color);
 }
 
 #status {
-  font-size: 12px;
-  color: #555;
-  margin-top: 8px;
+  margin-top: 10px;
+  font-size: var(--subtitle-size);
+  color: var(--muted-color);
 }
 
 #addForm {
   display: none;
-  border-top: 1px solid #ddd;
   margin-top: 12px;
-  padding-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
 }
 
 #cancelBtn {
   background: #777;
 }
 
+
+
+
 .legend {
   position: absolute;
   z-index: 1000;
   bottom: 25px;
   left: 15px;
-  background: white;
+
   padding: 12px;
   border-radius: 10px;
-  font-size: 13px;
-  box-shadow: 0 2px 8px #0003;
+
+  background: white;
+  box-shadow: var(--panel-shadow);
+
+  font-size: var(--font-size);
 }
 
-.star {
-  color: #e4a4ff;
-  font-size: 20px;
-}
+
 
 .leaflet-popup-content {
   line-height: 1.5;
   max-width: 260px;
 }
 
-@media(max-width: 650px) {
+.leaflet-popup-content h3 {
+  margin-top: 0;
+}
+
+
+
+@media (max-width: 650px) {
+
   .header {
     top: 10px;
     left: 10px;
@@ -142,8 +224,13 @@ html, body {
     padding: 9px;
   }
 
-  .header h2 { font-size: 15px; }
-  .header p { display: none; }
+  .header h2 {
+    font-size: 15px;
+  }
+
+  .header p {
+    display: none;
+  }
 
   .panel {
     top: 65px;
@@ -157,201 +244,376 @@ html, body {
     left: 8px;
   }
 }
+
 </style>
 </head>
+
 
 <body>
 
 <div id="map"></div>
 
+
+<!-- PEALKIRI -->
+
 <div class="header">
-  <h2>🎋 TANABATA – 星祭り</h2>
-  <p>Jaapani tähtede festival · Avasta festivalide asukohad</p>
+  <h2>TANABATA – 星祭り</h2>
+  <p>Jaapani tähtede festival · Festivalide asukohad</p>
 </div>
+
+
+<!-- JUHTPANEEL -->
 
 <div class="panel">
 
-  <h3 style="margin:0 0 8px">🔍 Otsi linna</h3>
+  <h3>Otsi linna</h3>
 
-  <input id="citySearch"
-         type="text"
-         placeholder="Näiteks Tokyo, Kyoto...">
+  <input
+    id="citySearch"
+    type="text"
+    placeholder="Näiteks Tokyo, Kyoto..."
+  >
 
-  <button onclick="searchCity()">Otsi kaardilt</button>
+  <button onclick="searchCity()">
+    Otsi kaardilt
+  </button>
 
   <hr>
 
   <button onclick="startAdding()">
-    ＋ Lisa uus asukoht
+    Lisa uus asukoht
   </button>
 
+
+  <!-- UUE ASUKOHA VORM -->
+
   <div id="addForm">
-    <h3>📍 Uus asukoht</h3>
 
-    <p style="font-size:12px">
-      Vajuta kaardil soovitud kohta, et määrata koordinaadid.
+    <h3>Uus asukoht</h3>
+
+    <p>
+      Vajuta kaardil soovitud kohta.
     </p>
 
-    <input id="newName" placeholder="Linna või koha nimi">
+    <input
+      id="newName"
+      placeholder="Koha nimi"
+    >
 
-    <input id="newDate" placeholder="Festivali kuupäev">
+    <input
+      id="newDate"
+      placeholder="Festivali kuupäev"
+    >
 
-    <textarea id="newInfo"
-      placeholder="Festivali lisainfo"></textarea>
+    <textarea
+      id="newInfo"
+      placeholder="Lisainfo"
+    ></textarea>
 
-    <p id="coordinates"
-       style="font-size:12px;color:#555">
-       Asukoht pole veel valitud.
+    <p id="coordinates">
+      Asukoht pole veel valitud.
     </p>
 
-    <button onclick="saveLocation()">Salvesta asukoht</button>
-    <button id="cancelBtn" onclick="cancelAdding()">Tühista</button>
+    <button onclick="saveLocation()">
+      Salvesta asukoht
+    </button>
+
+    <button id="cancelBtn" onclick="cancelAdding()">
+      Tühista
+    </button>
+
   </div>
 
-  <div id="status">Laen festivaliandmeid...</div>
+  <div id="status">
+    Laen festivaliandmeid...
+  </div>
+
 </div>
+
 
 <div class="legend">
-  <span class="star">★</span> Tanabata festival<br>
-  📍 Lisatud asukoht
+  ★ Tanabata festival<br>
+  ● Lisatud asukoht
 </div>
 
+
 <script>
+
+
+
+// Google Sheetsi ID
 const SHEET_ID =
 "1Jsi6Qn5fWym0Bf5bXy0v4U2rc6xhbtUwYX3lTHp9QYk";
 
-// Google Sheetsi esimese töölehe andmed
-const SHEET_URL =
-`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json`;
+// Apps Scripti Web App URL.
+// Asenda see enda juurutuse URL-iga.
+const API_URL = "https://script.google.com/home/projects/1a-XDiAnfvJOzwRMXVIB_C2kdcWRB5CB7m0BNGLOpOY1Lhsna6LQ6yWL3/edit";
 
-const map = L.map("map").setView([36.5, 137.5], 5);
+// Andmete uuendamise intervall millisekundites
+const SYNC_INTERVAL = 15000;
 
-// Jaapani jaoks sobiv OpenStreetMap aluskaart
+// Kaardi algne keskpunkt ja suurendus
+const MAP_CENTER = [36.5, 137.5];
+const MAP_ZOOM = 5;
+
+
+
+const map = L.map("map").setView(
+  MAP_CENTER,
+  MAP_ZOOM
+);
+
 L.tileLayer(
   "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
   {
     maxZoom: 19,
-    attribution: '&copy; OpenStreetMap contributors'
+    attribution: "&copy; OpenStreetMap contributors"
   }
 ).addTo(map);
 
-const festivalLayer = L.layerGroup().addTo(map);
-const addedLayer = L.layerGroup().addTo(map);
 
+// Kõik Google Sheetsi markerid
+const markerLayer = L.layerGroup().addTo(map);
+
+
+// Muutujad
 let selectedCoordinates = null;
 let addingMode = false;
+let firstLoad = true;
+let loadingData = false;
 
-// Festivali marker
-function addFestival(name, lat, lng, date, info) {
 
-  const marker = L.marker([lat, lng]).addTo(festivalLayer);
 
-  const popup = document.createElement("div");
+// Kuvab staatuse juhtpaneelil
+function setStatus(message) {
+  document.getElementById("status").textContent = message;
+}
+
+
+// Loob turvalise popup'i
+function createPopup(name, date, info) {
+
+  const container = document.createElement("div");
 
   const title = document.createElement("h3");
-  title.textContent = "🎋 " + name;
+  title.textContent = name;
 
   const dateText = document.createElement("p");
-  dateText.textContent = "📅 " + date;
+  dateText.textContent = date || "";
 
   const infoText = document.createElement("p");
-  infoText.textContent = info;
+  infoText.textContent = info || "";
 
-  popup.append(title, dateText, infoText);
+  container.append(title);
 
-  marker.bindPopup(popup);
+  if (date) {
+    container.append(dateText);
+  }
+
+  if (info) {
+    container.append(infoText);
+  }
+
+  return container;
 }
 
-// Google Sheetsi andmete laadimine
-async function loadFestivals() {
-  try {
-    const response = await fetch(SHEET_URL);
-    if (!response.ok) throw new Error("Tabelit ei saanud laadida.");
 
-    const text = await response.text();
+// Koordinaatide kontroll
+function validCoordinates(lat, lng) {
 
-    const jsonText = text.substring(
-      text.indexOf("{"),
-      text.lastIndexOf("}") + 1
-    );
+  return (
+    Number.isFinite(lat) &&
+    Number.isFinite(lng) &&
+    Math.abs(lat) <= 90 &&
+    Math.abs(lng) <= 180
+  );
+}
 
-    const result = JSON.parse(jsonText);
 
-    const rows = result.table.rows;
-    let count = 0;
 
-    rows.forEach(row => {
-      const values = (row.c || []).map(cell =>
-        cell && cell.v != null ? String(cell.v) : ""
+function addMarker(location) {
+
+  const marker = L.marker([
+    location.lat,
+    location.lng
+  ]);
+
+  marker.bindPopup(
+    createPopup(
+      location.name,
+      location.date,
+      location.info
+    )
+  );
+
+  marker.addTo(markerLayer);
+
+}
+
+
+
+// JSONP võimaldab lugeda Google Sheetsi
+// ilma brauseri CORS-probleemideta.
+
+function loadSheetData() {
+
+  if (loadingData) return;
+
+  loadingData = true;
+
+  window.handleSheetData = function(data) {
+
+    loadingData = false;
+
+    try {
+
+      if (!Array.isArray(data)) {
+        throw new Error("Vigane tabeli vastus.");
+      }
+
+      // Eemaldame vanad markerid
+      markerLayer.clearLayers();
+
+      let count = 0;
+
+      const bounds = [];
+
+      data.forEach(row => {
+
+        const name = String(row.name || "").trim();
+        const coordinates = String(
+          row.coordinates || ""
+        );
+
+        if (!name || !coordinates) return;
+
+        const parts = coordinates.split(",");
+
+        if (parts.length !== 2) return;
+
+        const lat = Number(parts[0].trim());
+        const lng = Number(parts[1].trim());
+
+        if (!validCoordinates(lat, lng)) return;
+
+        const location = {
+          id: row.id,
+          name: name,
+          lat: lat,
+          lng: lng,
+          date: row.date || "",
+          info: row.info || ""
+        };
+
+        addMarker(location);
+
+        bounds.push([lat, lng]);
+
+        count++;
+
+      });
+
+
+      setStatus(
+        "Google Sheets: " + count + " asukohta. Sünkroonitud."
       );
 
-      // A: linn, B: koordinaadid,
-      // C: kuupäev, D: lisainfo
-      const name = values[0];
-      const coordinates = values[1];
-      const date = values[2];
-      const info = values[3];
 
-      if (!name || !coordinates) return;
+      // Esimesel laadimisel näitame kõiki asukohti
+      if (firstLoad && bounds.length > 0) {
 
-      const parts = coordinates.split(",");
-      if (parts.length !== 2) return;
+        map.fitBounds(bounds, {
+          padding: [40, 40]
+        });
 
-      const lat = Number(parts[0].trim());
-      const lng = Number(parts[1].trim());
+      }
 
-      if (!Number.isFinite(lat) ||
-          !Number.isFinite(lng) ||
-          Math.abs(lat) > 90 ||
-          Math.abs(lng) > 180) return;
+      firstLoad = false;
 
-      addFestival(name, lat, lng, date, info);
-      count++;
-    });
+    } catch (error) {
 
-    document.getElementById("status").textContent =
-      "Laaditud festivale: " + count;
+      console.error(error);
 
-    // Vaata kõiki festivale korraga
-    if (count > 0) {
-      map.fitBounds(festivalLayer.getBounds(), {
-        padding: [40, 40]
-      });
+      setStatus("Andmete töötlemine ebaõnnestus.");
+
     }
 
-  } catch (error) {
-    console.error(error);
+  };
 
-    document.getElementById("status").textContent =
-      "Andmete laadimine ebaõnnestus. Kontrolli Google Sheetsi jagamisõigusi.";
-  }
+
+  // Loome Google Sheetsi päringu
+  const script = document.createElement("script");
+
+  script.src =
+    API_URL +
+    "?callback=handleSheetData&t=" +
+    Date.now();
+
+  script.onerror = function() {
+
+    loadingData = false;
+
+    setStatus(
+      "Google Sheetsi laadimine ebaõnnestus. Kontrolli API URL-i."
+    );
+
+  };
+
+  document.body.appendChild(script);
+
+  script.onload = function() {
+    script.remove();
+  };
+
 }
 
-// Linna otsimine OpenStreetMap Nominatim teenusega
+
+
+
+// Laadime andmed kohe
+loadSheetData();
+
+// Kontrollime muudatusi iga 15 sekundi järel
+setInterval(
+  loadSheetData,
+  SYNC_INTERVAL
+);
+
+
+
 async function searchCity() {
 
-  const query = document.getElementById("citySearch").value.trim();
+  const query = document
+    .getElementById("citySearch")
+    .value.trim();
 
   if (!query) return;
 
-  document.getElementById("status").textContent =
-    "Otsin linna...";
+  setStatus("Otsin linna...");
 
   try {
+
     const url =
-      "https://nominatim.openstreetmap.org/search?format=json&limit=1&q="
-      + encodeURIComponent(query);
+      "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" +
+      encodeURIComponent(query);
 
     const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("Otsing ebaõnnestus.");
+    }
+
     const results = await response.json();
 
     if (!results.length) {
-      document.getElementById("status").textContent =
-        "Linna ei leitud.";
+
+      setStatus("Linna ei leitud.");
+
       return;
     }
 
     const place = results[0];
+
     const lat = Number(place.lat);
     const lng = Number(place.lon);
 
@@ -359,30 +621,38 @@ async function searchCity() {
 
     L.popup()
       .setLatLng([lat, lng])
-      .setContent(
-        "🔍 " + escapeHTML(place.display_name)
-      )
+      .setContent(place.display_name)
       .openOn(map);
 
-    document.getElementById("status").textContent =
-      "Leitud: " + place.display_name;
+    setStatus("Leitud: " + place.display_name);
 
   } catch (error) {
-    document.getElementById("status").textContent =
-      "Otsing ebaõnnestus.";
+
+    console.error(error);
+
+    setStatus("Otsing ebaõnnestus.");
+
   }
+
 }
 
+
 // Enter-klahviga otsimine
-document.getElementById("citySearch")
-  .addEventListener("keydown", event => {
-    if (event.key === "Enter") searchCity();
+document
+  .getElementById("citySearch")
+  .addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+      searchCity();
+    }
+
   });
 
-// Uue asukoha lisamise alustamine
+
 function startAdding() {
 
   addingMode = true;
+
   selectedCoordinates = null;
 
   document.getElementById("addForm").style.display = "block";
@@ -390,154 +660,151 @@ function startAdding() {
   document.getElementById("coordinates").textContent =
     "Asukoht pole veel valitud.";
 
-  document.getElementById("status").textContent =
-    "Vajuta kaardil asukoha valimiseks.";
+  setStatus("Vajuta kaardil soovitud asukohta.");
+
 }
 
-// Kaardile vajutamine määrab uue asukoha
+
+// Kaardilt koordinaatide valimine
 map.on("click", function(event) {
 
   if (!addingMode) return;
 
   selectedCoordinates = event.latlng;
 
+  const lat = selectedCoordinates.lat;
+  const lng = selectedCoordinates.lng;
+
   document.getElementById("coordinates").textContent =
     "Koordinaadid: " +
-    selectedCoordinates.lat.toFixed(5) + ", " +
-    selectedCoordinates.lng.toFixed(5);
+    lat.toFixed(5) + ", " +
+    lng.toFixed(5);
 
   L.popup()
     .setLatLng(event.latlng)
-    .setContent("📍 Valitud asukoht")
+    .setContent("Valitud asukoht")
     .openOn(map);
+
 });
 
-// Uue asukoha salvestamine
-function saveLocation() {
+
+
+async function saveLocation() {
 
   if (!selectedCoordinates) {
-    alert("Vali kõigepealt kaardil asukoht!");
+
+    alert("Vali kõigepealt kaardil asukoht.");
+
     return;
   }
 
-  const name = document.getElementById("newName").value.trim();
-  const date = document.getElementById("newDate").value.trim();
-  const info = document.getElementById("newInfo").value.trim();
+  const name = document
+    .getElementById("newName")
+    .value.trim();
+
+  const date = document
+    .getElementById("newDate")
+    .value.trim();
+
+  const info = document
+    .getElementById("newInfo")
+    .value.trim();
+
 
   if (!name) {
-    alert("Sisesta asukoha nimi!");
+
+    alert("Sisesta asukoha nimi.");
+
     return;
   }
 
+
   const location = {
+
     name: name,
+
     lat: selectedCoordinates.lat,
+
     lng: selectedCoordinates.lng,
+
     date: date,
+
     info: info
+
   };
 
-  const marker = L.marker([
-    location.lat,
-    location.lng
-  ]).addTo(addedLayer);
 
-  const popup = document.createElement("div");
-  const title = document.createElement("h3");
-  title.textContent = "📍 " + location.name;
+  setStatus("Salvestan Google Sheetsi...");
 
-  const dateText = document.createElement("p");
-  dateText.textContent = "📅 " + location.date;
-
-  const infoText = document.createElement("p");
-  infoText.textContent = location.info;
-
-  popup.append(title, dateText, infoText);
-  marker.bindPopup(popup);
-
-  // Salvestame brauseri kohalikku mällu
-  const saved = JSON.parse(
-    localStorage.getItem("tanabataLocations") || "[]"
-  );
-
-  saved.push(location);
-
-  localStorage.setItem(
-    "tanabataLocations",
-    JSON.stringify(saved)
-  );
-
-  document.getElementById("status").textContent =
-    "Uus asukoht lisatud: " + name;
-
-  document.getElementById("newName").value = "";
-  document.getElementById("newDate").value = "";
-  document.getElementById("newInfo").value = "";
-
-  cancelAdding();
-}
-
-// Kohalike asukohtade taastamine
-function loadSavedLocations() {
 
   try {
-    const saved = JSON.parse(
-      localStorage.getItem("tanabataLocations") || "[]"
-    );
 
-    saved.forEach(location => {
+    // Saadame andmed Google Apps Scriptile
+    // ja lisame need tabelisse uuele reale.
 
-      const marker = L.marker([
-        location.lat,
-        location.lng
-      ]).addTo(addedLayer);
+    await fetch(API_URL, {
 
-      const popup = document.createElement("div");
+      method: "POST",
 
-      const title = document.createElement("h3");
-      title.textContent = "📍 " + location.name;
+      mode: "no-cors",
 
-      const date = document.createElement("p");
-      date.textContent = "📅 " + location.date;
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
 
-      const info = document.createElement("p");
-      info.textContent = location.info;
+      body: JSON.stringify(location)
 
-      popup.append(title, date, info);
-      marker.bindPopup(popup);
     });
 
+
+    // Tühjendame vormi
+    document.getElementById("newName").value = "";
+    document.getElementById("newDate").value = "";
+    document.getElementById("newInfo").value = "";
+
+
+    cancelAdding();
+
+
+    setStatus(
+      "Asukoht saadetud. Ootan Google Sheetsi uuendust..."
+    );
+
+
+    // Laadime andmed uuesti väikese viivitusega
+    setTimeout(loadSheetData, 2500);
+
+
   } catch (error) {
-    console.error("Salvestatud asukohtade laadimine ebaõnnestus", error);
+
+    console.error(error);
+
+    setStatus("Salvestamine ebaõnnestus.");
+
   }
+
 }
 
-// Tühista lisamine
+
+
 function cancelAdding() {
 
   addingMode = false;
+
   selectedCoordinates = null;
 
   document.getElementById("addForm").style.display = "none";
 
   map.closePopup();
+
 }
 
-// HTML-teksti turvaline kuvamine
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[char]);
-}
 
-// Käivitamine
-loadFestivals();
-loadSavedLocations();
+
+// Kaart ja Google Sheets käivituvad
+// automaatselt lehe avamisel.
 
 </script>
+
 </body>
 </html>
